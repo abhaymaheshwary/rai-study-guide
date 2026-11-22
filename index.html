@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RAI Crash Course Study Guide</title>
+
+<link rel="canonical" href="https://abhaymaheshwary.github.io/rai-study-guide/">
+<meta name="description" content="Free animated study guide for the Risk and AI (RAI) certificate. Every module explained from zero, in curriculum order, with video chapters and short explainers.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box} body{margin:0} img{max-width:100%}
+
+/* Layout: one reading column; each module is a colour-keyed block whose chapters read as an ordered syllabus */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --fg:#1b2029; --muted:#5a6372; --line:#dde1e8; --accent:#1e6e86;
+  --m1:#5e46a0; --m2:#1e6e86; --m3:#b0532b; --m4:#2f7a3b; --m5:#8c6a12;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141820; --surface:#1c212b; --fg:#e8ebf0; --muted:#9aa3b2; --line:#2c3340; --accent:#5fb3cc;
+  --m1:#a08ce0; --m2:#5fb3cc; --m3:#e08a62; --m4:#72c07e; --m5:#d4b04e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141820; --surface:#1c212b; --fg:#e8ebf0; --muted:#9aa3b2; --line:#2c3340; --accent:#5fb3cc;
+  --m1:#a08ce0; --m2:#5fb3cc; --m3:#e08a62; --m4:#72c07e; --m5:#d4b04e; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,6vw,2.8rem);font-weight:700}
+h2{font-size:1.5rem;font-weight:700}
+h3{font-size:1.05rem;font-weight:500}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.eyebrow{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+header{display:flex;flex-direction:column;gap:14px}
+.lede{font-size:1.1rem;color:var(--muted);max-width:62ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.how div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.how strong{font-family:var(--display);font-weight:500}
+.how span{color:var(--muted);font-size:.95rem}
+.module{display:flex;flex-direction:column;gap:14px;padding-left:16px;border-left:4px solid var(--mc)}
+.module .eyebrow{color:var(--mc)}
+.module>p{color:var(--muted)}
+ol.chapters{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+ol.chapters li{display:grid;grid-template-columns:3.6rem 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.chno{font-family:var(--display);font-weight:700;color:var(--mc);font-variant-numeric:tabular-nums;padding-top:1px}
+#practice .chno{font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;padding-top:4px}
+.ch{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ch p{color:var(--muted);font-size:.95rem}
+.ch .watch{font-size:.9rem;font-weight:600}
+.soon{font-size:.8rem;font-weight:600;color:var(--mc)}
+.series{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.series div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.series p{color:var(--muted);font-size:.95rem}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="eyebrow">Free study guide · unofficial</span>
+  <h1>Risk and AI (RAI) Certificate, explained from zero</h1>
+  <p class="lede">An animated crash course that follows the RAI curriculum module by module. Each chapter is a 6 to 12 minute video with worked examples and a short quiz at the end.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://www.youtube.com/watch?v=I60ZeAyCffg" target="_blank" rel="noopener">Start with the 1-minute trailer</a>
+    <a class="btn" href="https://www.youtube.com/channel/UC7XTcAk4jucgm3TOS6mANlg" target="_blank" rel="noopener">Open the YouTube channel</a>
+  </div>
+</header>
+
+<section class="how" aria-label="How to use this guide">
+  <div><strong>Go in order</strong><span>Modules build on each other, the same way the official curriculum does.</span></div>
+  <div><strong>Watch, then pause</strong><span>Every chapter ends with quick-check questions. Answer before the reveal.</span></div>
+  <div><strong>Revise with Shorts</strong><span>Each idea also has a 30-second Short for last-minute revision.</span></div>
+</section>
+
+<section class="module" style="--mc:var(--m1)">
+  <span class="eyebrow">Module 1</span>
+  <h2>History and overview of AI</h2>
+  <p>What AI is, where it came from, and the basic ways machines learn.</p>
+  <ol class="chapters">
+    <li><span class="chno">1.1</span><div class="ch"><h3>What is AI? Rules vs learning</h3><p>Rule-based systems versus systems that learn from data, and why the difference matters for risk.</p><a class="watch" href="https://www.youtube.com/watch?v=ghI-tepflUU" target="_blank" rel="noopener">Watch chapter</a></div></li>
+    <li><span class="chno">1.2</span><div class="ch"><h3>Neural networks, XOR and the AI winter</h3><p>How a perceptron works, why it could not learn XOR, and how hidden layers revived the field.</p><a class="watch" href="https://www.youtube.com/watch?v=eCEIfMHTHfE" target="_blank" rel="noopener">Watch chapter</a></div></li>
+    <li><span class="chno">1.3</span><div class="ch"><h3>How machines learn (and fail)</h3><p>Supervised, unsupervised, reinforcement and semi-supervised learning, generalisation and overfitting.</p><a class="watch" href="https://www.youtube.com/watch?v=eZjxTq5qSog" target="_blank" rel="noopener">Watch chapter</a></div></li>
+  </ol>
+</section>
+
+<section class="module" style="--mc:var(--m2)">
+  <span class="eyebrow">Module 2</span>
+  <h2>AI tools and techniques</h2>
+  <p>The models themselves: how they are built, trained, evaluated and applied to text.</p>
+  <ol class="chapters">
+    <li><span class="chno">2.1</span><div class="ch"><h3>Preparing data: garbage in, garbage out</h3><p>Data types, cleaning, scaling, train/validation/test splits and data leakage.</p><a class="watch" href="https://www.youtube.com/watch?v=fGHXCTmos4U" target="_blank" rel="noopener">Watch chapter</a></div></li>
+    <li><span class="chno">2.2</span><div class="ch"><h3>Clustering: K-means, hierarchical and DBSCAN</h3><p>Distance measures, choosing K, dendrograms and density-based clusters.</p><a class="watch" href="https://www.youtube.com/watch?v=MMDHRNXcTXE" target="_blank" rel="noopener">Watch chapter</a></div></li>
+    <li><span class="chno">2.3</span><div class="ch"><h3>Linear and logistic regression</h3><p>Fitting a line, reading coefficients, and turning a score into a probability.</p><a class="watch" href="https://www.youtube.com/watch?v=ifPnfCOA5Xw" target="_blank" rel="noopener">Watch chapter</a></div></li>
+    <li><span class="chno">2.4</span><div class="ch"><h3>Decision trees, random forests, boosting, KNN and SVM</h3><p>How a tree splits, why ensembles beat single trees, and two distance-based classifiers.</p><a class="watch" href="https://www.youtube.com/watch?v=a8vW3XfbVRM" target="_blank" rel="noopener">Watch chapter</a></div></li>
+    <li><span class="chno">2.5</span><div class="ch"><h3>Semi-supervised and reinforcement learning</h3><p>Learning from a few labels, and agents that learn from rewards.</p><a class="watch" href="https://www.youtube.com/watch?v=ekPMKWi3KwQ" target="_blank" rel="noopener">Watch chapter</a></div></li>
+    <li><span class="chno">2.6–7</span><div class="ch"><h3>How models learn: gradient descent to cross-validation</h3><p>Loss functions, learning rates, regularisation and honest model testing.</p><a class="watch" href="https://www.youtube.com/watch?v=vezk85fqajU" target="_blank" rel="noopener">Watch chapter</a></div></li>
+    <li><span class="chno">2.8</span><div class="ch"><h3>Confusion matrix, precision, recall, ROC and AUC</h3><p>Why accuracy misleads, and the measures that tell you what a classifier really does.</p><a class="watch" href="https://www.youtube.com/watch?v=mDnF-i-PwuE" target="_blank" rel="noopener">Watch chapter</a></div></li>
+    <li><span class="chno">2.9</span><div class="ch"><h3>NLP basics: tokens, TF-IDF and Naive Bayes</h3><p>Turning words into numbers and classifying text.</p><a class="watch" href="https://www.youtube.com/watch?v=S2DT0tvAw1o" target="_blank" rel="noopener">Watch chapter</a></div></li>
+    <li><span class="chno">2.10</span><div class="ch"><h3>Generative AI: Word2Vec, transformers, BERT vs GPT</h3><p>Word embeddings, attention, and the two big families of language models.</p><a class="watch" href="https://www.youtube.com/watch?v=A3hPKOd4Wm8" target="_blank" rel="noopener">Watch chapter</a></div></li>
+  </ol>
+</section>
+
+<section class="module" style="--mc:var(--m3)">
+  <span class="eyebrow">Module 3</span>
+  <h2>AI risks and risk factors</h2>
+  <p>Where AI goes wrong: unfair outcomes, opaque decisions and new attack surfaces.</p>
+  <ol class="chapters">
+    <li><span class="chno">3.1</span><div class="ch"><h3>AI bias and fairness measures</h3><p>Sources of bias, proxy variables, and why no model can be fair in every way at once.</p><a class="watch" href="https://www.youtube.com/watch?v=TzzITK_9LVc" target="_blank" rel="noopener">Watch chapter</a></div></li>
+    <li><span class="chno">3.2</span><div class="ch"><h3>Explainable AI: SHAP, LIME and counterfactuals</h3><p>Global versus local explanations and how to explain one declined loan.</p><a class="watch" href="https://www.youtube.com/watch?v=GVstxHktU3c" target="_blank" rel="noopener">Watch chapter</a></div></li>
+    <li><span class="chno">3.3</span><div class="ch"><h3>Prompt injection, manipulation and other AI risks</h3><p>Hallucination, prompt injection, deepfakes and why AI risk is hard to manage.</p><a class="watch" href="https://www.youtube.com/watch?v=inT0GipwDy0" target="_blank" rel="noopener">Watch chapter</a></div></li>
+  </ol>
+</section>
+
+<section class="module" style="--mc:var(--m4)">
+  <span class="eyebrow">Module 4</span>
+  <h2>Responsible and ethical AI</h2>
+  <p>How to judge right and wrong, the principles of AI ethics, and the laws that regulate AI.</p>
+  <ol class="chapters">
+    <li><span class="chno">4.1</span><div class="ch"><h3>Ethical frameworks for AI</h3><p>Consequentialism, deontology and virtue ethics: outcome, action or actor.</p><a class="watch" href="https://www.youtube.com/watch?v=F4Heovg_yzc" target="_blank" rel="noopener">Watch chapter</a></div></li>
+    <li><span class="chno">4.2</span><div class="ch"><h3>Ethics in practice and the five principles</h3><p>Ethics versus law, and nonmaleficence, beneficence, justice, autonomy and explainability.</p><a class="watch" href="https://www.youtube.com/watch?v=p9NRz7Udoik" target="_blank" rel="noopener">Watch chapter</a></div></li>
+    <li><span class="chno">4.3</span><div class="ch"><h3>Privacy, governance and regulation</h3><p>Bias versus discrimination, data minimisation, GDPR, the EU AI Act's risk tiers, the US and China.</p><a class="watch" href="https://www.youtube.com/watch?v=N5WAQPy6CPQ" target="_blank" rel="noopener">Watch chapter</a></div></li>
+  </ol>
+</section>
+
+<section class="module" style="--mc:var(--m5)">
+  <span class="eyebrow">Module 5</span>
+  <h2>Data and AI model governance</h2>
+  <p>Keeping models under control: inventory, validation, monitoring and governing generative AI.</p>
+  <ol class="chapters">
+    <li><span class="chno">5.1</span><div class="ch"><h3>What is a model? Model risk and tiering</h3><p>The test for what counts as a model, wrong versus misused models, the inventory, and re-tier versus revalidate.</p><span class="soon">Premieres Sat 28 Nov 2026</span></div></li>
+    <li><span class="chno">5.2</span><div class="ch"><h3>Validation, VaR backtesting and PSI</h3><p>The three pillars, effective challenge, the Basel traffic light and drift monitoring.</p><span class="soon">Premieres Sat 28 Nov 2026</span></div></li>
+    <li><span class="chno">5.3</span><div class="ch"><h3>Governing generative AI and data governance</h3><p>Implementation risk, six ways results get misread, why one-time sign-off fails, and data lineage.</p><span class="soon">Premieres Sat 28 Nov 2026</span></div></li>
+  </ol>
+</section>
+
+<section class="module" style="--mc:var(--accent)" id="practice">
+  <span class="eyebrow">Practice</span>
+  <h2>Test yourself</h2>
+  <p>Free practice tools covering all five modules. Every question is original and comes with an explanation. Your progress stays in your own browser.</p>
+  <ol class="chapters">
+    <li><span class="chno">461</span><div class="ch"><h3>RAI Snakes and Ladders</h3><p>A board game with 461 questions across all modules. Right answers climb ladders; wrong ones slide you down with an explanation.</p><a class="watch" href="snakes-and-ladders.html">Play</a></div></li>
+    <li><span class="chno">Arcade</span><div class="ch"><h3>RAI Arcade</h3><p>Quick-fire rounds by module for short revision sessions.</p><a class="watch" href="arcade.html">Play</a></div></li>
+    <li><span class="chno">Case</span><div class="ch"><h3>CRO Detective</h3><p>Scenario cases: spot which risk has materialised and what a chief risk officer should do.</p><a class="watch" href="cro-detective.html">Play</a></div></li>
+    <li><span class="chno">Cards</span><div class="ch"><h3>RAI Flashcards</h3><p>Key distinctions that are easy to mix up: fairness measures, bagging versus boosting, re-tier versus revalidate and more.</p><a class="watch" href="flashcards.html">Open</a></div></li>
+  </ol>
+</section>
+
+<section class="series" aria-label="Short series">
+  <div><h3>RAI in 60 seconds</h3><p>One concept per Short, in the same order as the course. Good for revision on the go.</p><a href="https://www.youtube.com/channel/UC7XTcAk4jucgm3TOS6mANlg/shorts" target="_blank" rel="noopener">Browse the Shorts</a></div>
+  <div><h3>Credit Risk From Zero</h3><p>Daily Shorts on PD, LGD, EAD, expected credit loss, IFRS 9 stages and CECL, by a credit risk model validation professional.</p><a href="https://www.youtube.com/channel/UC7XTcAk4jucgm3TOS6mANlg/shorts" target="_blank" rel="noopener">Browse the Shorts</a></div>
+</section>
+
+<footer>Unofficial study guide. Not affiliated with, endorsed by or sponsored by GARP. "RAI" is used only to describe the certificate this material helps you study for. All explanations and questions are original; no real exam questions are used. Narration is AI-generated. Always study from the official curriculum.</footer>
+</div>
+</body>
+</html>

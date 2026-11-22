@@ -1,0 +1,276 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div style="font:13px/1.5 system-ui,sans-serif;padding:8px 16px;background:#1e6e86;color:#fff;text-align:center"><a href="index.html" style="color:#fff;font-weight:600">&larr; RAI Crash Course study guide</a> &middot; Unofficial practice material, not affiliated with or endorsed by GARP. Questions are original; no real exam questions are used.</div>
+<title>CRO Detective</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow column, like a case folder. Home lists five case files; play view shows one decision at a time with a trust gauge. */
+:root{
+  --bg:#eceeea; --panel:#f8f9f6; --ink:#15211f; --muted:#56635f; --line:#cdd4cf;
+  --accent:#0e5a52; --accent-ink:#ffffff; --good:#2b7a4b; --mid:#a2640a; --bad:#b3261e;
+  --good-bg:#e1f0e6; --mid-bg:#f6ead3; --bad-bg:#f6dedb;
+  --display:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;
+  --body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1514; --panel:#162120; --ink:#e4ebe8; --muted:#97a8a3; --line:#2b3b38;
+  --accent:#4fc3b4; --accent-ink:#06201c; --good:#6cc48c; --mid:#e0a64c; --bad:#ef7b72;
+  --good-bg:#16301f; --mid-bg:#33270f; --bad-bg:#3a1a17; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1514; --panel:#162120; --ink:#e4ebe8; --muted:#97a8a3; --line:#2b3b38;
+  --accent:#4fc3b4; --accent-ink:#06201c; --good:#6cc48c; --mid:#e0a64c; --bad:#ef7b72;
+  --good-bg:#16301f; --mid-bg:#33270f; --bad-bg:#3a1a17; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;margin:0;padding:0 18px;padding-block:22px 48px}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.6rem,9vw,3.8rem)}
+h2{font-size:clamp(1.8rem,6vw,2.4rem)}
+.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+.rank{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding-block:12px}
+.rank b{font-family:var(--display);font-size:1.5rem;text-transform:uppercase;letter-spacing:.03em;color:var(--accent)}
+.files{display:grid;gap:12px}
+.file{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr auto;gap:6px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:14px 16px;cursor:pointer}
+.file:hover{border-color:var(--accent)}
+.file:focus-visible,.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.file .no{font-family:var(--display);font-size:2rem;color:var(--accent);grid-row:span 2}
+.file .nm{font-weight:600}
+.file .bl{color:var(--muted);font-size:.9rem;grid-column:2}
+.tag{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;border:1.5px solid currentColor;border-radius:3px;padding:2px 7px;white-space:nowrap;grid-row:span 2}
+.tag.open{color:var(--muted)} .tag.g{color:var(--good)} .tag.m{color:var(--mid)} .tag.b{color:var(--bad)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.scene{border-left:3px solid var(--accent);padding-left:14px;margin:0}
+.evidence{font-family:var(--mono);font-size:.84rem;background:var(--bg);border:1px dashed var(--line);border-radius:3px;padding:10px 12px;margin:0;display:flex;flex-direction:column;gap:2px}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.gauge{flex:1;min-width:150px;display:flex;align-items:center;gap:10px}
+.gauge .track{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.gauge .fill{height:100%;background:var(--good);width:100%;transition:width .5s,background .5s}
+.gauge .fill.m{background:var(--mid)} .gauge .fill.b{background:var(--bad)}
+.steps{display:flex;gap:6px}
+.steps i{width:26px;height:5px;background:var(--line);border-radius:3px}
+.steps i.on{background:var(--accent)}
+.q{font-weight:600;font-size:1.08rem;margin:0}
+.opts{display:grid;gap:10px}
+.opt{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:4px;padding:12px 14px;cursor:pointer;background:var(--bg);min-width:0}
+.opt:hover:not([aria-disabled="true"]){border-color:var(--accent)}
+.opt .l{font-family:var(--mono);font-weight:500;color:var(--accent);flex:none}
+.opt[aria-disabled="true"]{cursor:default}
+.opt.pick.v2{border-color:var(--good);background:var(--good-bg)}
+.opt.pick.v1{border-color:var(--mid);background:var(--mid-bg)}
+.opt.pick.v0{border-color:var(--bad);background:var(--bad-bg)}
+.opt.best{border-color:var(--good)}
+.fb{border-radius:4px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fb.v2{background:var(--good-bg)} .fb.v1{background:var(--mid-bg)} .fb.v0{background:var(--bad-bg)}
+.stamp{font-family:var(--display);font-weight:800;font-size:1.5rem;text-transform:uppercase;letter-spacing:.06em}
+.v2 .stamp{color:var(--good)} .v1 .stamp{color:var(--mid)} .v0 .stamp{color:var(--bad)}
+.fb p{margin:0}
+.exam{font-size:.92rem;border-top:1px solid var(--line);padding-top:8px}
+.exam b{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;background:var(--accent);color:var(--accent-ink);font-weight:600;padding:10px 18px;border-radius:4px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:hover{filter:brightness(1.08)}
+.take{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
+.back{all:unset;cursor:pointer;color:var(--accent);font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.back:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.score{font-family:var(--display);font-size:4rem;line-height:1}
+@media (prefers-reduced-motion:reduce){.gauge .fill{transition:none}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+var CASES=[
+{id:1,name:"The Lopsided Loan Desk",blurb:"A credit model approves one group far less often.",
+scene:"Your retail lending model scores applicants without ever seeing race. A routine report lands on your desk anyway.",
+ev:["Group A approval rate: 62%","Group B approval rate: 41%","Top feature by weight: applicant ZIP code"],
+steps:[
+{q:"What do you do first?",o:[
+{v:2,x:"Compute the adverse impact ratio (41 / 62, about 0.66), compare it with the 0.80 guideline, and open a fairness review.",f:"A ratio under 0.80 is a red flag for disparate impact. It is a screening test, not proof, so it triggers a proper review."},
+{v:1,x:"Delete ZIP code from the model and redeploy it the same day to stop the disparity.",f:"The instinct is fine but the action is rushed. Other features can still act as proxies, and a changed model needs revalidation before it goes live."},
+{v:0,x:"Note that race is not an input, so the model is fair by design and no action is needed.",f:"This is fairness through unawareness. Proxies such as ZIP code can recreate the protected attribute, so leaving it out proves nothing."}],
+k:"Proxy variables and the four-fifths (0.80) rule are standard screening tools for disparate impact. Removing the protected attribute does not make a model fair."},
+{q:"Review shows ZIP code is acting as a proxy. Dropping it costs a little accuracy. What now?",o:[
+{v:2,x:"Test less discriminatory alternatives, document the accuracy versus fairness trade-off, and have model risk and compliance sign off.",f:"Exactly. A practice with disparate impact needs a business justification, and you must show there is no less discriminatory way to reach the goal."},
+{v:1,x:"Keep ZIP code and add manual overrides for rejected Group B applicants.",f:"Group-based overrides are ad hoc and can themselves be treated as disparate treatment. They also leave the biased model untouched."},
+{v:0,x:"Keep the model as is, because its higher accuracy is a sufficient business reason.",f:"Accuracy alone is not enough. If a fairer alternative performs about as well, the more discriminatory model is hard to defend."}],
+k:"Fairness metrics can conflict with each other and with accuracy. Governance means documenting the trade-off and choosing deliberately."},
+{q:"The fixed model is live. Which ongoing control do you set?",o:[
+{v:2,x:"Track approval and error rates by group every cycle, with thresholds that trigger a review when they are breached.",f:"Right. Fairness can drift as the applicant mix changes, so it belongs in regular monitoring with clear triggers."},
+{v:1,x:"Re-run the fairness test once a year during the annual model validation.",f:"Better than nothing, but a year is long. A shift in applicants could produce months of biased decisions before anyone looks."},
+{v:0,x:"Rely on the pre-launch test and freeze the model so nothing can change.",f:"A frozen model still faces a changing population. Fairness measured once at launch says little about next year."}],
+k:"Ongoing monitoring covers performance, stability and fairness, with named owners and escalation thresholds."}]},
+
+{id:2,name:"The Chatbot That Invented a Policy",blurb:"A customer-service LLM promised a refund that does not exist.",
+scene:"A grieving customer screenshots your chatbot promising a 90-day bereavement refund. No such policy exists, and the screenshot is spreading on social media.",
+ev:["Source of the claim: LLM answer, no document cited","Policy library consulted: none","Customer demand: full refund"],
+steps:[
+{q:"What is your immediate response?",o:[
+{v:2,x:"Route policy and refund questions to human agents now, preserve the chat logs, and brief legal and compliance.",f:"Contain first, then investigate. Preserved logs give you the evidence, and humans stop further wrong promises."},
+{v:1,x:"Quietly honour this one refund and leave the chatbot running unchanged.",f:"It settles one case but leaves the same fault live for the next customer, and nobody has recorded an incident."},
+{v:0,x:"Argue that the chatbot is a separate system and the bank is not bound by what it says.",f:"Firms have been held to what their chatbots tell customers. Disclaiming responsibility adds legal and reputational risk."}],
+k:"Accountability for AI output stays with the firm. Incident response means contain, preserve evidence and escalate."},
+{q:"Root cause: the model answered from its training data, not from your policy documents. What is the fix?",o:[
+{v:2,x:"Use retrieval-augmented generation over approved policy documents, show citations, and make it decline when no source is found.",f:"RAG grounds answers in your own sources and makes them checkable. Refusing when nothing is retrieved limits the invented answers."},
+{v:1,x:"Set the temperature to zero so the model stops improvising.",f:"Lower temperature makes output more repeatable, not more factual. A model can repeat the same wrong claim every time."},
+{v:0,x:"Add an instruction to the prompt telling the model never to make mistakes.",f:"A model cannot reliably follow that. Without grounding or controls, an instruction does not stop hallucination."}],
+k:"Hallucination is reduced by grounding (RAG), constrained outputs, guardrails and human review for high-impact answers."},
+{q:"Before relaunch, how do you test it?",o:[
+{v:2,x:"Red-team with adversarial prompts including prompt injection, measure the hallucination rate on policy questions, and keep human escalation and logging.",f:"This covers abnormal use as well as normal use, and gives a measured baseline plus controls that work after launch."},
+{v:1,x:"Run the 20 happy-path questions the support team wrote and approve if all pass.",f:"A small friendly sample misses edge cases and attacks. It tests the cases that the team already expects to work."},
+{v:0,x:"Relaunch now and rely on customers to report any wrong answers.",f:"This moves the testing onto customers. For an advice-giving system, errors are costly and often not reported."}],
+k:"GenAI testing includes red-teaming, prompt injection, hallucination measurement and output monitoring."}]},
+
+{id:3,name:"The Fraud Model Went Quiet",blurb:"Losses are up 30% while alerts stay flat.",
+scene:"Your fraud model was trained in 2023 and has been quiet since. Fraud losses are climbing, and a new instant-payment rail launched in the spring.",
+ev:["Fraud losses vs last year: +30%","Alert volume: flat","PSI on transaction amount: 0.31"],
+steps:[
+{q:"How do you read a PSI of 0.31?",o:[
+{v:2,x:"It is above 0.25, a significant population shift, so investigate the inputs and consider recalibrating or retraining.",f:"Right. Common rules of thumb: below 0.10 stable, 0.10 to 0.25 moderate shift, above 0.25 significant shift."},
+{v:1,x:"It is a moderate shift between 0.10 and 0.25, so keep watching it next quarter.",f:"The thresholds are misread. 0.31 is above 0.25, which calls for action now. Watching alone lets losses keep growing."},
+{v:0,x:"It is below 1.0, so the input data is still stable and no action is needed.",f:"PSI has no such cut-off at 1.0. The usual action level is 0.25, and 0.31 is already past it."}],
+k:"Population Stability Index compares the live input distribution with the training one. Below 0.10 stable, 0.10 to 0.25 watch, above 0.25 act."},
+{q:"Fraudsters have also changed tactics, so the link between features and fraud has moved. What now?",o:[
+{v:2,x:"Retrain on recent labelled data, validate out of time, and run the new model as challenger beside the champion before switching.",f:"Concept drift needs fresh labelled data. Champion-challenger lets you compare on live traffic before any switch."},
+{v:1,x:"Lower the alert threshold on the old model until the losses come down.",f:"A quick stop-gap that can work for a while, but it floods investigators with false positives and does not fix the stale model."},
+{v:0,x:"Wait for the annual model validation to look at it.",f:"Months of elevated losses while you wait. Material degradation should trigger an off-cycle review."}],
+k:"Data drift means inputs changed. Concept drift means the input-output relationship changed. Both are handled by monitoring and retraining with validation."},
+{q:"How do you stop this happening again?",o:[
+{v:2,x:"Automate per-feature PSI and performance backtests against realised fraud, with thresholds, named owners and escalation paths.",f:"Monitoring should cover inputs and outcomes, with clear triggers and accountable owners so signals lead to action."},
+{v:1,x:"Add a quarterly meeting where someone reviews the model dashboards by hand.",f:"Manual and quarterly means slow and easy to skip. Signals need thresholds and owners rather than just a dashboard."},
+{v:0,x:"Retrain the model every night automatically with no human review.",f:"Unreviewed retraining can learn from poisoned or faulty data and changes the model without validation or change control."}],
+k:"Monitoring and backtesting compare predictions with realised outcomes. Retraining still needs governance."}]},
+
+{id:4,name:"The Perfect Backtest",blurb:"99% AUC in testing, 71% in production.",
+scene:"The quant team shows a default model with a 99% AUC on ten years of loans, validated with random 5-fold cross-validation. In production it delivers 71%.",
+ev:["Backtest AUC: 0.99","Live AUC: 0.71","Feature list includes: days past due at month 12"],
+steps:[
+{q:"What is your first suspicion?",o:[
+{v:2,x:"Data leakage or look-ahead bias, meaning a feature unknown at decision time, together with random splits on time-ordered data.",f:"A huge gap between test and live results points to leakage. A month-12 delinquency is only known after the loan has aged."},
+{v:1,x:"Overfitting, so add dropout and regularisation but keep the same pipeline.",f:"Overfitting is plausible, but regularisation does not remove a feature that carries the answer. The pipeline itself is the problem."},
+{v:0,x:"The model is simply excellent, so move to deployment before conditions change.",f:"A near-perfect result on messy credit data is a warning sign. Results too good to be true usually are."}],
+k:"Leakage and look-ahead bias inflate backtests. Features must be available at the prediction date."},
+{q:"Leakage is confirmed. What do you change?",o:[
+{v:2,x:"Rebuild features using only information available at the decision date, and use walk-forward splits plus an untouched out-of-time test set.",f:"Time-ordered data needs time-ordered validation. An out-of-time test set mimics real deployment."},
+{v:1,x:"Remove that one variable and keep the random cross-validation folds.",f:"Fixes the known leak but random folds still mix future and past. Other quiet leaks and time effects can remain."},
+{v:0,x:"Keep the variable because it is highly predictive and the business will like the numbers.",f:"Using information from the future makes the model useless in production, however good the numbers look."}],
+k:"Use train, validation and test sets properly, and time-based splits for time series. Never tune on the test set."},
+{q:"Validation questions the design: a deep network, 400 features and only 5,000 defaults. What do you advise?",o:[
+{v:2,x:"Benchmark against a regularised logistic regression and prefer the simpler model if performance is comparable.",f:"Few defaults and many features invite overfitting. A simpler model is easier to validate, explain and monitor."},
+{v:1,x:"Keep the deep network and add SHAP explanations after the fact.",f:"Explanations help but do not fix the data-to-parameters imbalance, which is the overfitting risk."},
+{v:0,x:"Tune hyperparameters on the test set until the AUC reaches the target.",f:"Tuning on the test set makes it part of training, so the reported performance is no longer an honest estimate."}],
+k:"Bias-variance trade-off and parsimony: prefer the simplest model that does the job, and keep the test set untouched."}]},
+
+{id:5,name:"The Black Box Vendor",blurb:"A vendor scores EU borrowers and will not explain how.",
+scene:"A vendor offers an ML credit-scoring service for your EU lending. When validation asks for the methodology, the vendor cites trade secrets.",
+ev:["Use case: creditworthiness of individuals","Methodology shared: marketing brochure","Contract: vendor updates model at will"],
+steps:[
+{q:"How do you treat the vendor model?",o:[
+{v:2,x:"Add it to the model inventory, require documentation and validation access, and treat creditworthiness scoring as high-risk under the EU AI Act.",f:"Third-party models carry the same model risk as internal ones, and credit scoring of individuals is a listed high-risk use."},
+{v:1,x:"Accept the vendor's own validation report as sufficient and file it.",f:"Vendor evidence is useful input, but the bank needs independent challenge, because it is accountable for the model's use."},
+{v:0,x:"Use it as is, since the contract moves the risk to the vendor.",f:"Contracts can share cost but not accountability. Regulators and customers still hold the bank responsible."}],
+k:"Third-party and vendor models belong in the inventory and need effective challenge. Credit scoring is high-risk under the EU AI Act."},
+{q:"A declined applicant asks why. What do you provide?",o:[
+{v:2,x:"Give meaningful reasons from local explanations such as SHAP values, checked for stability, with a route to human review.",f:"Local explanations describe this decision. Reasons need to be understandable and the person needs a way to contest the result."},
+{v:1,x:"Share a chart of the model's global feature importance.",f:"Global importance describes the model on average, not why this applicant was declined. It does not answer the question."},
+{v:0,x:"Reply that the algorithm is proprietary and cannot be explained.",f:"This fails the explanation and contestability expectations and leaves the applicant, and the bank, exposed."}],
+k:"Global explanations describe the model overall. Local methods (SHAP, LIME) describe individual decisions. Explainability supports fairness and accountability."},
+{q:"The vendor announces a silent model update next week. What is your position?",o:[
+{v:2,x:"Require advance notice, re-validation and change control before production use, and keep the ability to roll back.",f:"Any material change to a model should pass through change management. A rollback path limits damage if it goes wrong."},
+{v:1,x:"Accept the update once the vendor sends release notes.",f:"Release notes describe changes but do not show how the model behaves on your portfolio. You still need your own testing."},
+{v:0,x:"Auto-accept every update, since the vendor knows its model best.",f:"A changed model can shift outcomes and fairness without anyone checking. Autopilot removes the control."}],
+k:"Model change management: notify, re-validate, approve, deploy and keep the ability to roll back."}]}
+];
+
+var KEY="cro-detective-v1", saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){saved={}}
+var dbR=null,busy=false,again=false;
+function sync(){if(!dbR)return;if(busy){again=true;return}busy=true;
+  dbR.doc("results/cro").set({scores:saved,updatedAt:new Date().toISOString()}).catch(function(){}).then(function(){busy=false;if(again){again=false;sync()}})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}try{sync()}catch(e){}}
+try{if(window.claude&&claude.use)claude.use("db").then(function(d){dbR=d;if(d&&Object.keys(saved).length)sync()}).catch(function(){})}catch(e){}
+var app=document.getElementById("app"), S=null;
+var L="ABC";
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function ranktitle(p){return p>=26?"Chief Risk Officer":p>=20?"Head of Model Risk":p>=12?"Senior Validator":"Junior Analyst"}
+function tagFor(s){return s>=5?["Closed","g"]:s>=3?["Partly solved","m"]:["Cold case","b"]}
+
+function home(){
+  S=null;
+  var tot=0,n=0;CASES.forEach(function(c){if(saved[c.id]!=null){tot+=saved[c.id];n++}});
+  var h='<div><div class="mono">Risk and AI case files</div><h1>CRO Detective</h1></div>'+
+  '<p class="lede">You are the Chief Risk Officer. Five incidents, three decisions each. Every choice has a consequence, and every consequence maps to something the curriculum can ask you on exam day.</p>'+
+  '<div class="rank"><span class="mono">Current rank</span><b>'+(n?ranktitle(tot):"Not yet ranked")+'</b><span class="mono">'+tot+' / 30 points &middot; '+n+' of 5 cases played</span></div><div class="files">';
+  CASES.forEach(function(c){
+    var s=saved[c.id],t=s==null?["Open","open"]:tagFor(s);
+    h+='<button class="file" data-c="'+c.id+'"><span class="no">'+c.id+'</span><span class="nm">'+c.name+'</span><span class="tag '+t[1]+'">'+t[0]+(s!=null?" "+s+"/6":"")+'</span><span class="bl">'+c.blurb+'</span></button>';
+  });
+  h+='</div>';
+  app.innerHTML=h;
+  app.querySelectorAll(".file").forEach(function(b){b.onclick=function(){start(+b.getAttribute("data-c"))}});
+}
+
+function start(id){
+  var c=CASES.filter(function(x){return x.id===id})[0];
+  S={c:c,i:0,score:0,trust:100,order:null,pick:null};
+  play();
+}
+
+function play(){
+  var c=S.c,st=c.steps[S.i];
+  if(!S.order)S.order=shuffle(st.o);
+  var h='<button class="back" id="bk">&larr; Case files</button>'+
+  '<div><div class="mono">Case '+c.id+' of 5</div><h2>'+c.name+'</h2></div>';
+  h+='<div class="card">';
+  if(S.i===0){
+    h+='<p class="scene">'+c.scene+'</p><div class="evidence">'+c.ev.map(function(e){return '<span>&rsaquo; '+e+'</span>'}).join("")+'</div>';
+  }
+  var cls=S.trust>70?"":S.trust>40?"m":"b";
+  h+='<div class="bar"><div class="steps">'+c.steps.map(function(_,k){return '<i class="'+(k<=S.i?"on":"")+'"></i>'}).join("")+'</div>'+
+  '<div class="gauge"><span class="mono">Bank trust</span><div class="track"><div class="fill '+cls+'" style="width:'+S.trust+'%"></div></div><span class="mono">'+S.trust+'</span></div></div>';
+  h+='<p class="q">'+st.q+'</p><div class="opts" role="group" aria-label="Choices">';
+  S.order.forEach(function(o,k){
+    var cl="opt",dis="";
+    if(S.pick!==null){dis=' aria-disabled="true"';if(k===S.pick)cl+=" pick v"+o.v;else if(o.v===2)cl+=" best"}
+    h+='<button class="'+cl+'" data-k="'+k+'"'+dis+'><span class="l">'+L[k]+'</span><span>'+o.x+'</span></button>';
+  });
+  h+='</div>';
+  if(S.pick!==null){
+    var p=S.order[S.pick],lab=p.v===2?"Sound call":p.v===1?"Half right":"Case-breaker";
+    h+='<div class="fb v'+p.v+'" role="status"><div class="stamp">'+lab+'</div><p>'+p.f+'</p>';
+    if(p.v<2){var b=S.order.filter(function(o){return o.v===2})[0];h+='<p><b>Best move:</b> '+b.x+'</p>'}
+    h+='<div class="exam"><b>Exam link</b>'+st.k+'</div></div>';
+    h+='<div class="row"><button class="btn" id="nx">'+(S.i<c.steps.length-1?"Next decision":"Close the case")+'</button></div>';
+  }
+  h+='</div>';
+  app.innerHTML=h;
+  document.getElementById("bk").onclick=home;
+  app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+    if(S.pick!==null)return;
+    var k=+b.getAttribute("data-k"),o=S.order[k];
+    S.pick=k;S.score+=o.v;S.trust-=o.v===2?0:o.v===1?10:25;if(S.trust<0)S.trust=0;
+    play();
+    var fb=app.querySelector(".fb");if(fb)fb.scrollIntoView({block:"nearest",behavior:"smooth"});
+  }});
+  var nx=document.getElementById("nx");
+  if(nx)nx.onclick=function(){
+    if(S.i<c.steps.length-1){S.i++;S.order=null;S.pick=null;play();window.scrollTo(0,0)}else done();
+  };
+}
+
+function done(){
+  var c=S.c,t=tagFor(S.score);
+  var prev=saved[c.id];if(prev==null||S.score>prev){saved[c.id]=S.score;save()}
+  var h='<button class="back" id="bk">&larr; Case files</button><div><div class="mono">Case '+c.id+' report</div><h2>'+c.name+'</h2></div>'+
+  '<div class="card"><div class="row" style="align-items:center;gap:18px"><div class="score">'+S.score+'<span class="mono"> / 6</span></div><div><span class="tag '+t[1]+'">'+t[0]+'</span><div class="mono" style="margin-top:6px">Bank trust left: '+S.trust+'</div></div></div>'+
+  '<div><div class="mono" style="margin-bottom:6px">Take these into the exam</div><ul class="take">'+c.steps.map(function(s){return '<li>'+s.k+'</li>'}).join("")+'</ul></div>'+
+  '<div class="row"><button class="btn" id="again">Replay this case</button><button class="btn ghost" id="hm">Back to case files</button></div></div>';
+  app.innerHTML=h;
+  document.getElementById("bk").onclick=home;document.getElementById("hm").onclick=home;
+  document.getElementById("again").onclick=function(){start(c.id)};
+  window.scrollTo(0,0);
+}
+home();
+</script>
+
+</body></html>

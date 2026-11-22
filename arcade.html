@@ -1,0 +1,289 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div style="font:13px/1.5 system-ui,sans-serif;padding:8px 16px;background:#1e6e86;color:#fff;text-align:center"><a href="index.html" style="color:#fff;font-weight:600">&larr; RAI Crash Course study guide</a> &middot; Unofficial practice material, not affiliated with or endorsed by GARP. Questions are original; no real exam questions are used.</div>
+<title>RAI Arcade</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F1F2F7;--surface:#FFFFFF;--surface2:#E8EAF3;--ink:#171A2B;--muted:#5D6278;--line:#D5D8E6;--accent:#4B3FD1;--accent-ink:#fff;--good:#1F8A4C;--good-soft:#DDF3E5;--bad:#C2372C;--bad-soft:#F9E0DD;--gold:#C98A06;
+--m1:#6E4E9A;--m2:#1E6E86;--m3:#B0532B;--m4:#56772F;--m5:#8C6A12;
+--disp:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12131C;--surface:#1B1D29;--surface2:#242737;--ink:#ECEDF5;--muted:#A2A6BC;--line:#30344A;--accent:#8F86FF;--accent-ink:#12131C;--good:#5CCB8A;--good-soft:#173324;--bad:#F07B70;--bad-soft:#3B1C1A;--gold:#F0B940;--m1:#A98BD6;--m2:#62B4CC;--m3:#E08A5E;--m4:#9CC06A;--m5:#D6B24E}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12131C;--surface:#1B1D29;--surface2:#242737;--ink:#ECEDF5;--muted:#A2A6BC;--line:#30344A;--accent:#8F86FF;--accent-ink:#12131C;--good:#5CCB8A;--good-soft:#173324;--bad:#F07B70;--bad-soft:#3B1C1A;--gold:#F0B940;--m1:#A98BD6;--m2:#62B4CC;--m3:#E08A5E;--m4:#9CC06A;--m5:#D6B24E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+.wrap{max-width:860px;margin:0 auto;padding-inline:16px;padding-block:18px 48px;display:flex;flex-direction:column;gap:16px}
+h1{font:800 clamp(26px,5vw,38px)/1 var(--disp);margin:0;letter-spacing:-.02em}
+h2{font:800 22px/1.15 var(--disp);margin:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.top p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.lvl{display:flex;flex-direction:column;gap:5px;min-width:220px}
+.lvl .row{display:flex;justify-content:space-between;font:600 13px var(--mono)}
+.xpbar{height:10px;border-radius:5px;background:var(--surface2);overflow:hidden}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .5s}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 13px var(--sans);padding:6px 11px;border-radius:999px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--surface2)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.game{appearance:none;font:inherit;color:inherit;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.game:hover{border-color:var(--accent)}
+.game .ico{font:800 30px/1 var(--disp);color:var(--accent)}
+.game .nm{font:800 20px/1.1 var(--disp)}
+.game .ds{color:var(--muted);font-size:13.5px}
+.game .best{font:600 12px var(--mono);color:var(--gold)}
+.mastery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ms{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.ms b{font:600 12px var(--mono)}
+.ms span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ms .bar{height:6px;border-radius:3px;background:var(--surface2);overflow:hidden}.ms .bar i{display:block;height:100%}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:600 13.5px var(--mono)}
+.hud .pill{background:var(--surface2);padding:4px 10px;border-radius:999px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px var(--sans);padding:10px 16px;border-radius:10px;cursor:pointer}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:focus-visible,.chip:focus-visible,.game:focus-visible,.bk:focus-visible,.mc:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{border:2px solid var(--line);border-radius:14px;padding:22px 18px;text-align:center;font:600 clamp(17px,3.2vw,22px)/1.35 var(--sans);background:var(--surface2);min-height:110px;display:flex;align-items:center;justify-content:center;transition:transform .2s,border-color .2s}
+.card.ok{border-color:var(--good);background:var(--good-soft)}.card.no{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.bks{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.bk{appearance:none;font:600 14.5px var(--sans);color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:14px 10px;cursor:pointer}
+.bk:hover{border-color:var(--accent)}
+.bk.hit{border-color:var(--good);background:var(--good-soft)}
+.fb{min-height:24px;font-size:14px;color:var(--muted)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mc{appearance:none;font:500 14px/1.35 var(--sans);color:var(--ink);background:var(--surface2);border:2px solid transparent;border-radius:10px;padding:12px 10px;cursor:pointer;text-align:left;min-height:52px}
+.mc.sel{border-color:var(--accent)}.mc.done{background:var(--good-soft);border-color:var(--good);opacity:.7;cursor:default}.mc.no{border-color:var(--bad);animation:shake .3s}
+.stmt{font:600 clamp(17px,3vw,21px)/1.4 var(--sans);padding:6px 0}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tf .btn{padding:16px;font-size:16px}
+.expl{border-left:4px solid var(--accent);background:var(--surface2);padding:10px 14px;border-radius:0 10px 10px 0;font-size:14.5px}
+.expl b.ok{color:var(--good)}.expl b.no{color:var(--bad)}
+.calcq{font:500 clamp(16px,2.8vw,19px)/1.5 var(--sans)}
+.calcq .f{font-family:var(--mono);background:var(--surface2);padding:1px 6px;border-radius:5px}
+.ansrow{display:flex;gap:8px;flex-wrap:wrap}
+.ansrow input{font:600 18px var(--mono);padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);width:180px;max-width:100%}
+.big{font:800 clamp(40px,9vw,64px)/1 var(--disp);color:var(--accent)}
+.misslist{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.misslist div{padding:8px 10px;border-radius:8px;background:var(--surface2)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);font:600 14px var(--sans);padding:10px 16px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+@media (max-width:600px){.games{grid-template-columns:1fr}.mastery{grid-template-columns:repeat(3,minmax(0,1fr))}.mgrid{gap:6px}.mc{font-size:13px;padding:10px 8px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+const SORTS=[
+{m:"M1",t:"Which learning type?",b:["Supervised","Unsupervised","Semi-supervised","Reinforcement"],items:[["Credit scoring from labelled defaults",0],["Customer segmentation with no labels",1],["500 labelled fraud cases + 1m unlabelled",2],["Agent learns a pricing policy from rewards",3],["Anomaly detection in transactions",1],["Trading agent maximising cumulative return",3],["AML with expensive labels, many unlabelled",2],["Predicting house prices from sale records",0]]},
+{m:"M1",t:"Strategic planning or recursion?",b:["Strategic planning","Recursion"],items:[["Accept a worse position now for a later goal",0],["Solve smaller copies of the same problem",1],["Move discs AWAY from the target peg",0],["T(n) = 2T(n−1) + 1",1],["Why a bad-looking move is acceptable",0],["How the solution is built",1],["Greedy player can never do this",0],["The problem calls itself on a smaller case",1]]},
+{m:"M1",t:"GOFAI or connectionism?",b:["GOFAI","Connectionism"],items:[["Knowledge = rules you can read",0],["Knowledge distributed across weights",1],["Brittle outside its boundaries",0],["Graceful degradation with noise",1],["Logic Theorist (1955)",0],["Parallel Distributed Processing (1986)",1],["Frame problem",0],["Black box",1]]},
+{m:"M2",t:"Pushes toward overfitting or underfitting?",b:["Overfit","Underfit"],items:[["Small pruning α",0],["KNN with K = 1",0],["Very large SVM C",0],["λ very large",1],["Too many boosting rounds",0],["Very large KNN K",1],["Over-pruned tree",1],["No regularisation, huge network",0],["Small SVM C",1],["Stopped training too early",1]]},
+{m:"M2",t:"Feature selection or extraction?",b:["Selection","Extraction"],items:[["Forward stepwise with AIC",0],["PCA components",1],["LASSO zeroing coefficients",0],["Autoencoder bottleneck",1],["Backward elimination",0],["New column = linear combination of features",1],["Dropping a redundant correlated column",0],["TF-IDF representation of text",1]]},
+{m:"M2",t:"Bagging or boosting?",b:["Bagging / RF","Boosting"],items:[["Trains trees in parallel",0],["Sequential learners",1],["Deep unpruned trees",0],["Stumps / weak learners",1],["Mainly cuts variance",0],["Mainly cuts bias",1],["Out-of-bag ≈ 36.8%",0],["Fits residuals or reweights errors",1],["More trees don't overfit",0],["Needs early stopping",1]]},
+{m:"M2",t:"Heteroskedasticity or multicollinearity?",b:["Heteroskedasticity","Multicollinearity"],items:[["Property of the errors",0],["Property of the predictors",1],["Fan-shaped residual plot",0],["VIF = 1/(1 − R²ⱼ)",1],["Detectable without fitting the model of interest",1],["Fix with robust standard errors",0],["Signs flip, SEs balloon, predictions fine",1],["Coefficients unbiased, SEs wrong",0]]},
+{m:"M2",t:"K-means, hierarchical or DBSCAN?",b:["K-means","Hierarchical","DBSCAN"],items:[["Choose k up front",0],["Cut a dendrogram",1],["ε and minPts",2],["Round clusters only",0],["Merges never undone",1],["Noise points excluded",2],["Elbow on WCSS",0],["Fails with varying densities",2],["Any shape, e.g. a winding river",2]]},
+{m:"M2",t:"Monte Carlo or temporal difference?",b:["Monte Carlo","Temporal difference"],items:[["Waits for the episode to end",0],["Updates every step",1],["Unbiased, high variance",0],["Bootstrapping",1],["Works on non-terminating tasks",1],["Uses the actual return G",0],["Q-learning",1],["Credits every state at once",0]]},
+{m:"M2",t:"Which model family?",b:["CNN","RNN / LSTM","Autoencoder","Transformer"],items:[["Filters and pooling — space",0],["Hidden state carried — time",1],["Bottleneck reconstruction",2],["Attention: query · key",3],["Gates keep and forget",1],["Anomaly = high reconstruction error",2],["Parameter sharing across image positions",0],["Parallel over whole sequence",3]]},
+{m:"M3",t:"Which fairness measure?",b:["Demographic parity","Predictive rate parity","Equal opportunity"],items:[["(TP+FP) ÷ everyone",0],["TP ÷ (TP+FP)",1],["TP ÷ (TP+FN)",2],["Needs no true outcome",0],["Equal precision",1],["Equal recall",2],["Usable for fraud with few labels",0],["Reads down the predicted column",1],["Reads across the actual-positive row",2]]},
+{m:"M3",t:"Which opacity wall?",b:["Secrecy","Confidentiality","Lack of knowledge"],items:[["She doesn't know she was scored",0],["She knows but can't see the reasons",1],["She has the code but can't read it",2],["Fix: disclose automation",0],["Fix: publish code / right to explanation",1],["Fix: auditor or expert translation",2],["Consumer health risk score nobody knew of",0],["Vendor trade secret",1]]},
+{m:"M3",t:"Which GenAI risk domain?",b:["Functional","Data","Organizational","Strategic","Societal"],items:[["Air Canada hallucination",0],["Getty v Stability AI",1],["Cyberhaven: staff paste sensitive data",2],["Vendor lock-in",3],["€220k voice deepfake",4],["Prompt injection",0],["Misaligned incentives",2],["Regulatory unpredictability (Apple, EU)",3],["Disinformation at scale",4],["LLM leaks credit card numbers",1]]},
+{m:"M3",t:"Competence or value-alignment criticism?",b:["Competence","Value alignment"],items:[["They lacked the capability",0],["They knew the risks and went ahead",1],["Remedy: fix technical capability",0],["Remedy: governance and culture",1],["Facebook emotional-contagion study",1],["Model unfair through technical failings",0],["No due diligence, no consent",1],["No explainability tooling",0]]},
+{m:"M4",t:"Which ethical framework?",b:["Consequentialism","Deontology","Virtue ethics"],items:[["Greatest good for the greatest number",0],["Some things are simply not done",1],["What kind of firm should we be?",2],["Kant's categorical imperative",1],["Doctor kills one to save five",0],["Aristotle",2],["Treat people as ends, not means",1],["Judges the outcome",0],["Judges the actor",2]]},
+{m:"M4",t:"Which AI-ethics principle?",b:["Nonmaleficence","Beneficence","Justice","Autonomy","Explainability"],items:[["Don't impose unjustified risk",0],["Positive duty to help",1],["Five types incl. distributive",2],["Informed, uncoerced decisions",3],["Counterfactual explanation",4],["Limited by demandingness",1],["Dark patterns undermine it",3],["Accountability and trust",4],["Untested algorithm breaches it",0],["The contested principle",2]]},
+{m:"M4",t:"Bias, unfairness or discrimination?",b:["Bias","Unfairness","Discrimination"],items:[["Systematic deviation from intended function",0],["Disadvantage for unjustifiable reasons",1],["Disadvantage on a legally protected trait",2],["A statistical fact",0],["A moral judgement",1],["Varies by jurisdiction",2],["Exorbitant fees charged to everyone",1],["Not all of it is problematic",0]]},
+{m:"M4",t:"Which law or framework?",b:["GDPR","DMA","DSA","EU AI Act","NIST AI RMF"],items:[["72-hour breach notice",0],["No gatekeeper self-preferencing",1],["Opt out of profiling-based feeds",2],["Bans social scoring",3],["Govern, map, measure, manage",4],["Extraterritorial reach, 2018",0],["€35m or 7% fines",3],["Voluntary US framework",4],["Illegal content and disinformation",2],["Messaging interoperability",1]]},
+{m:"M4",t:"Right to be forgotten or data deletion?",b:["Right to be forgotten","Data deletion"],items:[["The subject asks",0],["The firm runs it unasked",1],["Grounds: inadequate, irrelevant, excessive",0],["On a schedule once data isn't needed",1],["Expiry date as good security practice",1],["A right asserted by the person",0]]},
+{m:"M5",t:"What happens to the model?",b:["Change-based validation","Re-tier / periodic","No action"],items:[["Owner replaces the LGD methodology",0],["Portfolio triples in size",1],["Model recalibrated with new structure",0],["Complexity found to be higher than assumed",1],["Report formatting changed",2],["Model now feeds published financials",1],["Owner adds a new material input variable",0]]},
+{m:"M5",t:"Who does it?",b:["Board / senior mgmt","Model risk function","Model owner","Validators","Audit"],items:[["Sets model risk appetite",0],["Maintains the inventory",1],["Business unit using the outputs",2],["Effective challenge",3],["Meta-validation",4],["Formally approves or rejects models",0],["Sets materiality thresholds",1],["Supplies info for validation",2],["Validation of validation",4]]},
+{m:"M5",t:"Which test type?",b:["Unit","Integration","Regression","Acceptance","Use test"],items:[["Each piece of code works as designed",0],["Interfaces between components",1],["Still works after a modification",2],["Meets agreed requirements, ready to ship",3],["Acceptance, trust and interpretation by people",4],["Reported to senior management, qualitative",4],["Core ↔ input processing",1]]}
+];
+const MATCHES=[
+{m:"M1",t:"AI history",p:[["1943","McCulloch–Pitts neuron"],["1949","Hebbian learning"],["1956","Dartmouth: 'AI' coined"],["1958","Perceptron"],["1969","XOR critique → AI winter"],["1986","Backprop / PDP"]]},
+{m:"M1",t:"Deep learning milestones",p:[["LeNet-5","CNN reads digits, 1998"],["AlexNet","ImageNet leap on GPUs, 2012"],["AlphaGo","Deep RL + tree search, 2016"],["AlphaZero","Pure self-play, 2017"],["Logic Theorist","Theorem proving, 1955"],["Turing Test","Conversation like a human, 1950"]]},
+{m:"M2",t:"Formulas",p:[["VIF","1 / (1 − R²ⱼ)"],["Gini","1 − Σp²"],["Min-max","(x − min)/(max − min)"],["AIC","misfit + 2k"],["TF-IDF","TF × ln(D/df)"],["Sigmoid","1/(1 + e⁻ᶻ)"]]},
+{m:"M2",t:"Semi-supervised & RL",p:[["Smoothness","Boundary in low-density gap"],["Manifold","Lower-dimensional surface"],["Co-training","Two independent views"],["Transductive","Labels only points you have"],["Experience replay","Breaks correlated samples"],["Target network","Stops the moving target"]]},
+{m:"M2",t:"Optimisers & training",p:[["Momentum","Carries last update forward"],["AdaGrad","Per-parameter rate, shrinks forever"],["RMSProp","Decaying average fix"],["Adam","RMSProp + momentum"],["Gradient clipping","Fixes exploding gradients"],["ReLU","Fixes vanishing gradients"]]},
+{m:"M2",t:"NLP & GenAI",p:[["BERT","Encoder-only, masked words"],["GPT","Autoregressive next word"],["BART","Encoder + decoder"],["GAN","Generator vs discriminator"],["Laplace smoothing","Fixes zero probability"],["Skip-gram","Word → context"]]},
+{m:"M3",t:"Cases",p:[["Air Canada","Firm owns chatbot output"],["Cambridge Analytica","Potential, not proven effect"],["Emotional contagion","Measured effect, no consent"],["Tempe crash","Safety systems deactivated"],["Dutch child benefits","Algorithmic bias, PM resigned"],["Amazon","Recruiting tool learned past bias"]]},
+{m:"M3",t:"XAI & opacity",p:[["LUCID","Backward from output"],["Shapley","All feature combinations"],["LIME","Local surrogate model"],["Explainability","Ex-post, one decision"],["Interpretability","Predict behaviour in advance"],["Transparency","The goal both serve"]]},
+{m:"M4",t:"Privacy principles",p:[["Data minimisation","Most effective protection"],["Contextual integrity","Consent tied to context"],["Control over data","Includes inferences"],["Data deletion","Firm-initiated schedule"],["Right to be forgotten","Subject-initiated"],["Toxic asset","Valuable, hard to keep safe"]]},
+{m:"M4",t:"Regulation",p:[["GDPR","72-hour breach notice"],["EU AI Act","Bans social scoring"],["DSA","Opt-out of profiling feeds"],["DMA","Gatekeeper rules"],["NIST AI RMF","Govern · map · measure · manage"],["China GenAI Measures","Effective Aug 2023"]]},
+{m:"M5",t:"Model governance",p:[["SR 11-7","Fed, 2011"],["OCC Handbook","2021, AI/ML perspectives"],["FTC","Destroy models on bad data"],["Audit","Meta-validation"],["Model owner","Business unit using outputs"],["Documentation","Clear to a stranger"]]},
+{m:"M5",t:"Validation details",p:[["VaR backtest","Daily"],["Credit model backtest","Monthly"],["ALM backtest","Quarterly"],["M0 = Mt","Risk of ignorance"],["Point estimates","Use confidence intervals"],["GenAI sign-off","One-off is inadequate"]]}
+];
+const TRAPS=[
+["M1","Hebbian learning uses a global error signal propagated backwards.",false,"Hebbian learning is local and correlation-based with no error signal; backprop uses a global error."],
+["M1","The perceptron's XOR limitation contributed to the first AI winter.",true,"Minsky and Papert (1969) exposed it and funding collapsed."],
+["M1","Deep learning was invented in the 2010s.",false,"The ideas were decades old; big data, GPUs and ReLU made them work in the 2010s."],
+["M1","Moving Hanoi discs away from the target is an example of recursion.",false,"Accepting a worse position for a later goal is strategic planning; recursion is how the solution is built."],
+["M1","Reinforcement learning means adjusting weights based on errors.",false,"That describes backpropagation. RL is a paradigm; backprop is a training algorithm."],
+["M1","A 9-disc Tower of Hanoi needs 511 moves.",true,"2⁹ − 1 = 511."],
+["M1","Minimax chooses the move that leaves the opponent the lowest value.",true,"Your best move leaves your opponent worst off, computed recursively."],
+["M1","Over-reliance and inscrutability are the same risk.",false,"Inscrutability: the model can't explain itself. Over-reliance: humans stop questioning it."],
+["M2","Z-score standardisation removes skewness.",false,"Scaling never changes shape; only transformations like log do."],
+["M2","the curriculum’s trigger for transforming a variable is max ÷ min > 10.",true,"A ratio, not a difference, so it doesn't depend on units."],
+["M2","Including all k dummies plus an intercept gives estimates with inflated standard errors.",false,"It's perfect collinearity — no unique estimates at all."],
+["M2","Minimising WCSS is a good way to choose k in K-means.",false,"WCSS always falls as k rises (0 at k = n). Use the elbow or silhouette."],
+["M2","DBSCAN needs no parameters.",false,"It needs ε and minPts — it just never needs k."],
+["M2","Large SVM C tends to overfit.",true,"Large C punishes violations, narrowing the margin. It runs opposite to α, K and λ."],
+["M2","Adding more trees to a random forest causes overfitting.",false,"The error curve just flattens. Boosting rounds, not forest trees, can overfit."],
+["M2","Boosting cannot overfit because its learners are weak.",false,"It can chase residuals into noise; use early stopping."],
+["M2","Heteroskedasticity biases the OLS coefficients.",false,"Coefficients stay unbiased; standard errors are wrong."],
+["M2","Multicollinearity can be detected without fitting the model of interest.",true,"Regress each predictor on the others (VIF) — y isn't needed."],
+["M2","Pay off / default / extend should be modelled with ordered logit.",false,"the curriculum’s trap: no natural order, so it's multinomial logit."],
+["M2","Ordered logit estimates m−1 cutpoints on one latent score.",true,"One score + fences: fewer parameters and coherent predictions."],
+["M2","Semi-supervised failure from overlapping classes is a manifold failure.",false,"Overlap with no low-density gap breaks smoothness."],
+["M2","Self-training risks confirmation bias.",true,"Confidently wrong pseudo-labels re-enter as truth."],
+["M2","ε in ε-greedy is a bias-variance dial.",false,"It trades information (exploration) for reward (exploitation)."],
+["M2","Two-step transition probabilities are each element squared.",false,"Multiply the matrix (Pⁿ) — every route counts."],
+["M2","If the Markov assumption fails, enrich the state.",true,"Make the state a sufficient summary rather than adding memory."],
+["M2","Monte Carlo can learn on tasks that never terminate.",false,"MC needs episode ends; TD works online."],
+["M2","OLS and MLE give identical estimates when errors are normal.",true,"OLS is a special case of MLE under normality."],
+["M2","Hill climbing stops as soon as it sees an improvement.",false,"It stops when NO nearby step improves — so it's the most prone to local optima."],
+["M2","Regularisation should improve training accuracy.",false,"It deliberately worsens training fit to improve generalisation."],
+["M2","LASSO performs feature selection; ridge does not.",true,"Absolute penalty drives coefficients exactly to zero; squared penalty only shrinks."],
+["M2","Cross-validation improves the model.",false,"It improves your estimate of the model."],
+["M2","LOOCV has lower bias but higher variance than 5-fold CV.",true,"Near-identical training sets give correlated errors."],
+["M2","A model with 91% accuracy is always better than one predicting 'no default' for all.",false,"With a 5% base rate the do-nothing model scores 95%."],
+["M2","AUC measures the probability the model beats random guessing.",false,"AUC = P(random positive ranked above random negative). 0.5 is just a reference point."],
+["M2","ROC curves are base-rate independent.",true,"TPR and FPR divide by actual class totals."],
+["M2","The hyphen in TF-IDF means subtraction.",false,"It's TF × IDF."],
+["M2","BERT can generate new text.",false,"Encoder-only — it classifies but isn't generative."],
+["M2","Lower temperature makes LLM output more predictable.",true,"It narrows the token distribution."],
+["M3","the curriculum’s definition of bias mentions harm to protected groups.",false,"It's a deviation relative to a baseline — nothing about harm or groups."],
+["M3","Demographic parity can be computed without true outcomes.",true,"Y doesn't appear in (TP+FP)/everyone."],
+["M3","With unequal base rates, all three fairness measures can be satisfied by tuning the threshold.",false,"It's arithmetically impossible — choose which fairness you want."],
+["M3","Removing the protected variable removes discrimination.",false,"Correlated proxies absorb its effect — prior conviction 0.543 → 0.72."],
+["M3","Publishing the code fixes the secrecy wall.",false,"It fixes confidentiality only."],
+["M3","All XAI techniques are ex-post.",true,"They explain only after the model is trained."],
+["M3","Complex models are always more accurate than simple ones.",false,"Often, not always. Where a simple model matches, interpretability is free."],
+["M3","Cambridge Analytica proved a significant effect on elections.",false,"the curriculum: questionable whether it had significant effects — it proves potential."],
+["M3","In the Tempe crash, some safety mechanisms had been deactivated.",true,"The one shortcoming that was a prior governance decision."],
+["M3","The existential concern is malevolent AI.",false,"It's well-intentioned AI with a misaligned objective (paperclip maximiser)."],
+["M3","AI automation mainly threatens low-skill jobs, like past automation.",false,"the curriculum’s twist: it reaches high-skill work such as accounting."],
+["M3","A firm can suffer public-trust damage even when fully compliant.",true,"Via bias, hallucinations or failure to disclose AI use."],
+["M3","A jailbreak hides instructions inside a document the model reads.",false,"That's prompt injection. A jailbreak is a crafted prompt bypassing safety rules."],
+["M3","Societal GenAI risks always originate inside one firm.",false,"They may not originate in any single organisation — that's why they're different in kind."],
+["M4","Beneficence is purely consequentialist.",false,"It can be a deontological duty; its 'demandingness' limit proves it."],
+["M4","Only one of the curriculum’s seven benefits of an ethics framework is control-shaped.",true,"Supporting risk management; the rest are a business case."],
+["M4","A system that harms nobody satisfies beneficence.",false,"It passes nonmaleficence but beneficence requires acting to help."],
+["M4","An untested algorithm can breach nonmaleficence even if nobody is harmed.",true,"Imposing unjustified risk is the second limb."],
+["M4","Autonomy can override beneficence.",true,"Unwanted benefits that disrespect agency are precluded (with exceptions)."],
+["M4","Fairness can be automated with the right toolkit.",false,"It's a moral judgement, not a mathematical one."],
+["M4","Auditing is likely the best way to identify and correct biases.",true,"Tools + statistical analyses + a fresh, diverse look."],
+["M4","Discrimination is defined the same way in every jurisdiction.",false,"Only discrimination varies by jurisdiction; bias and unfairness don't."],
+["M4","Contextual integrity can be breached with full consent and no leak.",true,"Consent attaches to the context, not the bytes."],
+["M4","Doubling security spend is the best response to privacy risk.",false,"Data minimisation is most effective; defenders eventually lose."],
+["M4","GDPR requires breach notification within 72 hours.",true,"And applies to controllers outside the EEA serving EEA subjects."],
+["M4","The US has a comprehensive federal AI law.",false,"No federal AI or privacy law — EOs, NIST AI RMF and state rules."],
+["M4","A moral right disappears if the statute is repealed.",false,"A right is not a law — the deontologist's answer doesn't move."],
+["M5","Portfolio growth triggers change-based validation.",false,"It changes the risk tier; change-based is triggered by the owner's material model change."],
+["M5","Internal audit is the primary validation function.",false,"Audit does meta-validation — validation of validation."],
+["M5","Model ownership should sit with the business unit using the outputs.",true,"Accountability makes users understand limitations."],
+["M5","White-box testing is considered more effective; black-box reduces bias.",true,"And many vendor models are black box."],
+["M5","Test inputs should always mirror production conditions.",false,"The less realistic, the better — plus real-world cases."],
+["M5","A spreadsheet summing last month's invoices is a model.",false,"No uncertain estimate. Add a forecast column and it becomes one."],
+["M5","SR 11-7 documentation should be clear to parties unfamiliar with the model.",true,"The stranger test."],
+["M5","Only AI/ML models suffer from data drift.",false,"Traditional models drift too — AI/ML is just less transparent."],
+["M5","For AI/ML, MSE-style backtesting may become ineffective; k-fold CV may suit better.",true,"the curriculum’s validation-content point."],
+["M5","Annual re-benchmarking is sufficient for GenAI models.",false,"One-off sign-off is inadequate; provider updates should trigger review."],
+["M5","The worst bug is one that crashes regularly.",false,"Inconspicuous but wrong results can be catastrophic."],
+["M5","When the same quants design and adapt a model, the curriculum warns of a 'risk of ignorance'.",true,"They may resist changing their own details."],
+["M5","Model risk ranking considers materiality, complexity and exposure.",true,"Complexity or exposure can elevate a low-materiality model."]
+];
+
+const MODS={M1:"Classical AI",M2:"Tools & techniques",M3:"Risk factors",M4:"Ethics & regulation",M5:"Governance"};
+const KEY="raiArcade.v1";
+let P={xp:0,mod:{},best:{},mods:["M1","M2","M3","M4","M5"]};
+try{Object.assign(P,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+var dbR=null,syncT=null,syncBusy=false,syncAgain=false;
+function syncSoon(){if(!dbR)return;clearTimeout(syncT);syncT=setTimeout(syncNow,1500)}
+async function syncNow(){if(!dbR)return;if(syncBusy){syncAgain=true;return}
+  if(!P.xp&&!Object.keys(P.mod||{}).length)return;syncBusy=true;
+  try{await dbR.doc("results/arcade").set({xp:P.xp,mod:P.mod,best:P.best,misses:P.misses||[],updatedAt:new Date().toISOString()})}catch(e){}
+  syncBusy=false;if(syncAgain){syncAgain=false;syncSoon()}}
+try{if(window.claude&&claude.use)claude.use("db").then(function(d){dbR=d;if(d)syncSoon()}).catch(function(){})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}try{syncSoon()}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const lvl=xp=>Math.floor(Math.sqrt(xp/120))+1, lvlXp=l=>120*(l-1)*(l-1);
+const TITLES=["Intern","Analyst","Associate","Validator","Senior Validator","Model Risk Lead","Head of MRM","CRO","Board Risk Chair"];
+function award(m,ok,pts){P.mod[m]=P.mod[m]||[0,0];P.mod[m][1]++;if(ok){P.mod[m][0]++;const before=lvl(P.xp);P.xp+=pts;if(lvl(P.xp)>before)toast(`Level up! Level ${lvl(P.xp)} · ${TITLES[Math.min(TITLES.length-1,lvl(P.xp)-1)]}`)}save()}
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200)}
+const app=document.getElementById("app");
+function header(){const L=lvl(P.xp),a=lvlXp(L),b=lvlXp(L+1);return `<div class="top"><div><h1>RAI Arcade</h1><p>Four quick games for the the curriculum Risk and AI exam. Every correct answer earns XP.</p></div>
+<div class="lvl"><div class="row"><span>Level ${L} · ${TITLES[Math.min(TITLES.length-1,L-1)]}</span><span>${P.xp} XP</span></div><div class="xpbar"><i style="width:${Math.round(100*(P.xp-a)/(b-a))}%"></i></div></div></div>`}
+function modChips(){return `<div class="chips" role="group" aria-label="Modules in play">${Object.keys(MODS).map(k=>`<button class="chip" aria-pressed="${P.mods.includes(k)}" onclick="tmod('${k}')"><span class="dot" style="background:var(--${k.toLowerCase()})"></span>${k} · ${MODS[k]}</button>`).join("")}</div>`}
+function tmod(k){P.mods=P.mods.includes(k)?P.mods.filter(x=>x!==k):[...P.mods,k];if(!P.mods.length)P.mods=[k];save();home()}
+function home(){
+ const G=[["sort","⇄","Sort It","Tap each concept into the right bucket — frameworks, fairness measures, dials, laws."],["match","◎","Match Pairs","Pair terms with meanings against the clock."],["trap","!?","Spot the Trap","True or trap? Rapid-fire exam traps. Streaks multiply XP."],["crunch","∑","Number Crunch","VIF, Gini, Markov, TF-IDF, TD updates — fresh numbers every time."]];
+ app.innerHTML=header()+modChips()+`<div class="games">${G.map(g=>`<button class="game" onclick="start('${g[0]}')"><span class="ico">${g[1]}</span><span class="nm">${g[2]}</span><span class="ds">${g[3]}</span><span class="best">${P.best[g[0]]!=null?"Best: "+P.best[g[0]]:"Not played yet"}</span></button>`).join("")}</div>
+ <h2 style="font-size:16px;margin-top:4px">Mastery by module</h2><div class="mastery">${Object.keys(MODS).map(k=>{const r=P.mod[k]||[0,0],pct=r[1]?Math.round(100*r[0]/r[1]):0;return `<div class="ms"><b style="color:var(--${k.toLowerCase()})">${k}</b><span>${r[0]}/${r[1]} correct${r[1]?` · ${pct}%`:""}</span><div class="bar"><i style="width:${pct}%;background:var(--${k.toLowerCase()})"></i></div></div>`}).join("")}</div>
+ <p style="font-size:12.5px;color:var(--muted);margin:0">Progress is saved in this browser. Pairs with your RAI Drill Room daily sets and the RAI Explained episodes.</p>`}
+function start(g){({sort:sortGame,match:matchGame,trap:trapGame,crunch:crunchGame})[g]()}
+function endScreen(game,score,label,missed){try{if(missed&&missed.length){P.misses=(P.misses||[]).concat(missed.map(function(m){return game+": "+String(m).replace(/<[^>]*>/g,"").slice(0,120)})).slice(-40)}}catch(e){}if(P.best[game]==null||score>P.best[game]){P.best[game]=score;save();toast("New best!")}
+ app.innerHTML=header()+`<div class="panel"><h2>${label}</h2><div class="big">${score}</div>${missed&&missed.length?`<div class="misslist"><b>Review these</b>${missed.map(m=>`<div>${m}</div>`).join("")}</div>`:`<p>Clean round — nothing to review.</p>`}
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" onclick="start('${game}')">Play again</button><button class="btn" onclick="home()">All games</button></div></div>`}
+function pool(arr){const a=arr.filter(x=>P.mods.includes(x.m||x[0]));return a.length?a:arr}
+// ---- SORT ----
+function sortGame(){const deck=pick(pool(SORTS));const items=shuffle(deck.items).slice(0,8);let i=0,score=0,miss=[],locked=false;const t0=Date.now();
+ const draw=(state,fb)=>{const it=items[i];app.innerHTML=header()+`<div class="panel"><div class="hud"><span><span class="dot" style="background:var(--${deck.m.toLowerCase()})"></span> ${deck.m} · Sort It</span><span class="pill">${i+1}/${items.length}</span><span class="pill">${score} pts</span></div>
+ <h2>${esc(deck.t)}</h2><div class="card ${state||""}" id="card">${esc(it[0])}</div>
+ <div class="bks">${deck.b.map((b,k)=>`<button class="bk ${state&&k===it[1]?"hit":""}" onclick="sortPick(${k})">${esc(b)}</button>`).join("")}</div><div class="fb">${fb||"Tap the bucket it belongs in."}</div>
+ <div><button class="btn" onclick="home()">Quit</button></div></div>`};
+ window.sortPick=k=>{if(locked)return;locked=true;const it=items[i],ok=k===it[1];if(ok)score+=10;else miss.push(`${esc(it[0])} → <b>${esc(deck.b[it[1]])}</b>`);award(deck.m,ok,10);
+  draw(ok?"ok":"no",ok?"Correct.":`It's <b>${esc(deck.b[it[1]])}</b>.`);setTimeout(()=>{i++;locked=false;if(i<items.length)draw();else{const secs=Math.round((Date.now()-t0)/1000);const bonus=Math.max(0,60-secs);endScreen("sort",score+(miss.length?0:bonus),`${deck.t} · ${items.length-miss.length}/${items.length} in ${secs}s${miss.length?"":" · speed bonus +"+bonus}`,miss)}},ok?650:1500)};
+ draw()}
+// ---- MATCH ----
+function matchGame(){const set=pick(pool(MATCHES));const L=shuffle(set.p.map((p,i)=>[p[0],i])),R=shuffle(set.p.map((p,i)=>[p[1],i]));let sel=null,done=new Set(),misses=0,missedPairs=new Set();const t0=Date.now();let tick;
+ const draw=()=>{const secs=Math.round((Date.now()-t0)/1000);app.innerHTML=header()+`<div class="panel"><div class="hud"><span><span class="dot" style="background:var(--${set.m.toLowerCase()})"></span> ${set.m} · Match Pairs</span><span class="pill" id="clock">${secs}s</span><span class="pill">${done.size}/${set.p.length} · ${misses} misses</span></div>
+ <h2>${esc(set.t)}</h2><div class="mgrid"><div class="mcol">${L.map(x=>`<button class="mc ${done.has(x[1])?"done":""} ${sel===x[1]?"sel":""}" ${done.has(x[1])?"disabled":""} onclick="mL(${x[1]})">${esc(x[0])}</button>`).join("")}</div>
+ <div class="mcol">${R.map(x=>`<button class="mc ${done.has(x[1])?"done":""}" id="r${x[1]}" ${done.has(x[1])?"disabled":""} onclick="mR(${x[1]})">${esc(x[0])}</button>`).join("")}</div></div>
+ <div class="fb">Tap a term on the left, then its match on the right.</div><div><button class="btn" onclick="clearInterval(window._mt);home()">Quit</button></div></div>`};
+ window.mL=i=>{sel=i;draw()};
+ window.mR=j=>{if(sel===null)return;if(sel===j){done.add(j);award(set.m,true,10);sel=null;draw();if(done.size===set.p.length){clearInterval(window._mt);const secs=Math.round((Date.now()-t0)/1000);const score=Math.max(10,300-secs*3-misses*20);endScreen("match",score,`${set.t} · ${secs}s · ${misses} misses`,[...missedPairs].map(k=>`${esc(set.p[k][0])} ↔ <b>${esc(set.p[k][1])}</b>`))}}
+  else{misses++;missedPairs.add(sel);award(set.m,false,0);const e=document.getElementById("r"+j);e.classList.add("no");setTimeout(()=>e.classList.remove("no"),350)}};
+ clearInterval(window._mt);window._mt=setInterval(()=>{const c=document.getElementById("clock");if(c)c.textContent=Math.round((Date.now()-t0)/1000)+"s";else clearInterval(window._mt)},1000);draw()}
+// ---- TRAP ----
+function trapGame(){const qs=shuffle(pool(TRAPS)).slice(0,12);let i=0,score=0,streak=0,miss=[],answered=null;
+ const draw=()=>{const q=qs[i];app.innerHTML=header()+`<div class="panel"><div class="hud"><span><span class="dot" style="background:var(--${q[0].toLowerCase()})"></span> ${q[0]} · Spot the Trap</span><span class="pill">${i+1}/${qs.length}</span><span class="pill">streak ×${Math.min(5,1+Math.floor(streak/2))}</span><span class="pill">${score} pts</span></div>
+ <p class="stmt">${esc(q[1])}</p>
+ ${answered===null?`<div class="tf"><button class="btn pri" onclick="tfA(true)">True</button><button class="btn" onclick="tfA(false)">Trap — false</button></div><div class="fb">Keyboard: T for true, F for trap.</div>`
+ :`<div class="expl"><b class="${answered?"ok":"no"}">${answered?"Correct":"Caught out"}</b> — the statement is ${q[2]?"TRUE":"a TRAP"}. ${esc(q[3])}</div><div><button class="btn pri" id="nx" onclick="tfN()">${i+1<qs.length?"Next":"Finish"}</button></div>`}
+ <div><button class="btn" onclick="home()">Quit</button></div></div>`;const nx=document.getElementById("nx");nx&&nx.focus()};
+ window.tfA=v=>{if(answered!==null)return;const q=qs[i],ok=v===q[2];const mult=Math.min(5,1+Math.floor(streak/2));if(ok){streak++;score+=10*mult}else{streak=0;miss.push(`${esc(q[1])} <b>${q[2]?"True":"Trap"}</b> — ${esc(q[3])}`)}award(q[0],ok,10*mult);answered=ok;draw()};
+ window.tfN=()=>{i++;answered=null;if(i<qs.length)draw();else endScreen("trap",score,`Spot the Trap · ${qs.length-miss.length}/${qs.length} correct`,miss)};
+ window.onkeydown=e=>{if(!document.querySelector(".tf"))return;if(e.key==="t"||e.key==="T")tfA(true);if(e.key==="f"||e.key==="F")tfA(false)};
+ draw()}
+// ---- CRUNCH ----
+const R2=x=>Math.round(x*100)/100,R3=x=>Math.round(x*1000)/1000;
+const GEN=[
+()=>{const r=pick([.5,.6,.75,.8,.9,.95]);return{m:"M2",q:`Regressing x₁ on the other predictors gives R²ⱼ = <span class="f">${r}</span>. What is x₁'s VIF?`,a:R2(1/(1-r)),how:`VIF = 1/(1 − ${r}) = ${R2(1/(1-r))}. Standard errors widen by √VIF = ${R2(Math.sqrt(1/(1-r)))}.`}},
+()=>{const n=pick([20,40,50,100]),d=pick([.1,.2,.3,.4,.25])*n;const p=d/n;return{m:"M2",q:`A tree node has <span class="f">${d}</span> defaults and <span class="f">${n-d}</span> non-defaults. What is its Gini impurity?`,a:R3(1-p*p-(1-p)*(1-p)),how:`1 − (${R2(p)}² + ${R2(1-p)}²) = ${R3(1-p*p-(1-p)*(1-p))}.`}},
+()=>{const a=pick([.8,.85,.9,.95]),c=pick([.2,.3,.4,.5]);const v=a*a+(1-a)*c;return{m:"M2",q:`P(Current→Current) = <span class="f">${a}</span>, P(Current→Delinquent) = <span class="f">${R2(1-a)}</span>, P(Delinquent→Current) = <span class="f">${c}</span>. Probability a Current loan is Current after TWO months?`,a:R3(v),how:`Every route: ${a}×${a} + ${R2(1-a)}×${c} = ${R3(v)}. Not ${a}² alone.`}},
+()=>{const c=pick([2,3,4,5]),t=pick([0,1]),al=pick([.1,.2,.25]);const g=2*(t-c),n=t-al*g;return{m:"M2",q:`Gradient descent on L(θ) = (θ − ${c})², starting at θ = <span class="f">${t}</span> with α = <span class="f">${al}</span>. What is θ after ONE step?`,a:R3(n),how:`Gradient = 2(θ − ${c}) = ${g}. θ ← ${t} − ${al}×(${g}) = ${R3(n)}.`}},
+()=>{const D=pick([4,5,8,10]),df=pick([1,2]),k=pick([1,2,3]),len=pick([10,12,20]);const v=(k/len)*Math.log(D/df);return{m:"M2",q:`A term appears <span class="f">${k}</span> times in a <span class="f">${len}</span>-word document and in <span class="f">${df}</span> of <span class="f">${D}</span> documents. TF-IDF (TF = count ÷ length, IDF = ln(D ÷ df))?`,a:R3(v),how:`TF = ${R3(k/len)}, IDF = ln(${D}/${df}) = ${R3(Math.log(D/df))}; product = ${R3(v)}.`}},
+()=>{const tp=pick([20,30,40]),fp=pick([10,20,30,60]);return{m:"M2",q:`A fraud model has TP = <span class="f">${tp}</span> and FP = <span class="f">${fp}</span>. What is its precision?`,a:R3(tp/(tp+fp)),how:`Precision = TP/(TP+FP) = ${tp}/${tp+fp} = ${R3(tp/(tp+fp))} — reads down the predicted-positive column.`}},
+()=>{const tp=pick([24,30,40]),fn=pick([6,10,16,20]);return{m:"M3",q:`Group B: TP = <span class="f">${tp}</span>, FN = <span class="f">${fn}</span>. What recall (the equal-opportunity rate) does the model achieve for this group?`,a:R3(tp/(tp+fn)),how:`Recall = TP/(TP+FN) = ${tp}/${tp+fn} = ${R3(tp/(tp+fn))} — reads across the actual-positive row.`}},
+()=>{const n=pick([50,60,100]),k=pick([3,4,5]),r=pick([.5,.6,.7]);const v=1-(1-r)*(n-1)/(n-k-1);return{m:"M2",q:`n = <span class="f">${n}</span>, k = <span class="f">${k}</span> predictors, R² = <span class="f">${r}</span>. Adjusted R²?`,a:R3(v),how:`1 − (1 − ${r})(${n-1})/(${n-k-1}) = ${R3(v)}.`}},
+()=>{const q1=pick([8,10,12,15]),iqr=pick([6,8,10,12]);const q3=q1+iqr;return{m:"M2",q:`A box plot has Q1 = <span class="f">${q1}</span> and Q3 = <span class="f">${q3}</span>. What is the upper fence beyond which points are outliers?`,a:q3+1.5*iqr,how:`IQR = ${iqr}; fence = Q3 + 1.5×IQR = ${q3} + ${1.5*iqr} = ${q3+1.5*iqr}. The whisker stops at the furthest real point inside it.`}},
+()=>{const n=pick([4,5,6,7,8,9,10]);return{m:"M1",q:`Minimum moves to solve a Tower of Hanoi with <span class="f">${n}</span> discs?`,a:2**n-1,how:`2ⁿ − 1 = ${2**n-1}. Recursion: move n−1, move the largest, move n−1 back.`}},
+()=>{const v=pick([1,2,3]),vn=pick([4,5,6]),r=pick([0,1,2]),g=.9,al=pick([.1,.5]);const nv=v+al*(r+g*vn-v);return{m:"M2",q:`TD(0): V(s) = <span class="f">${v}</span>, V(s′) = <span class="f">${vn}</span>, R = <span class="f">${r}</span>, γ = 0.9, α = <span class="f">${al}</span>. New V(s)?`,a:R3(nv),how:`Target = ${r} + 0.9×${vn} = ${R3(r+g*vn)}; TD error = ${R3(r+g*vn-v)}; V ← ${v} + ${al}×${R3(r+g*vn-v)} = ${R3(nv)}.`}},
+()=>{const big=pick([10,15,20]);const e=[0,0,0,0,big];const rm=Math.sqrt(big*big/5);return{m:"M2",q:`Forecast errors: <span class="f">0, 0, 0, 0, ${big}</span>. What is the RMSE?`,a:R2(rm),how:`MSE = ${big}²/5 = ${big*big/5}; RMSE = √${big*big/5} = ${R2(rm)} (MAE is only ${big/5}).`}},
+()=>{const mn=pick([0,10,20]),mx=mn+pick([100,200,400]),x=mn+pick([25,50,80]);return{m:"M2",q:`Min-max scaling with training min = <span class="f">${mn}</span>, max = <span class="f">${mx}</span>. Scaled value of x = <span class="f">${x}</span>?`,a:R3((x-mn)/(mx-mn)),how:`(${x} − ${mn})/(${mx} − ${mn}) = ${R3((x-mn)/(mx-mn))}.`}},
+()=>{const k=pick([3,4,5]),mis=pick([150,200,300]),d=pick([1.5,3,5,0.8]);const cur=mis+2*k,nw=mis-d+2*(k+1);return{m:"M2",q:`Current model: misfit <span class="f">${mis}</span> with <span class="f">${k}</span> features. Adding one feature cuts misfit by <span class="f">${d}</span>. New AIC (misfit + 2 × features)? ${nw<cur?"":""}`,a:R2(nw),how:`Old AIC = ${cur}; new = ${mis-d} + ${2*(k+1)} = ${R2(nw)} → ${nw<cur?"lower, so KEEP the feature":"higher, so REJECT it (a feature must cut misfit by more than 2)"}.`}},
+()=>{const p=pick([.8,.9]),q=pick([.7,.6]);const m=pick([-0.7,-0.5]),prev=pick([0.8,0.6]);return{m:"M2",q:`Momentum 0.9. Previous update <span class="f">${prev}</span>, current raw step <span class="f">${m}</span>. What is the momentum update?`,a:R2(m+0.9*prev),how:`${m} + 0.9×${prev} = ${R2(m+0.9*prev)} — reversing motion cancels out.`}}
+];
+function crunchGame(){let pl=GEN.map(g=>g).filter(g=>P.mods.includes(g().m));if(!pl.length)pl=GEN;const qs=shuffle(pl).slice(0,8).map(g=>g());let i=0,score=0,miss=[],state=null;
+ const draw=()=>{const q=qs[i];app.innerHTML=header()+`<div class="panel"><div class="hud"><span><span class="dot" style="background:var(--${q.m.toLowerCase()})"></span> ${q.m} · Number Crunch</span><span class="pill">${i+1}/${qs.length}</span><span class="pill">${score} pts</span></div>
+ <p class="calcq">${q.q}</p>
+ ${state===null?`<form class="ansrow" onsubmit="event.preventDefault();cA()"><input id="ans" inputmode="decimal" autocomplete="off" placeholder="Your answer" aria-label="Your answer"><button class="btn pri">Check</button></form><div class="fb">Round to 2–3 decimals; a small tolerance is allowed.</div>`
+ :`<div class="expl"><b class="${state?"ok":"no"}">${state?"Correct":"Not quite"}</b> — answer ${q.a}. ${q.how}</div><div><button class="btn pri" id="nx" onclick="cN()">${i+1<qs.length?"Next":"Finish"}</button></div>`}
+ <div><button class="btn" onclick="home()">Quit</button></div></div>`;const f=document.getElementById(state===null?"ans":"nx");f&&f.focus()};
+ window.cA=()=>{const q=qs[i],v=parseFloat(String(document.getElementById("ans").value).replace(",","."));if(isNaN(v))return;const ok=Math.abs(v-q.a)<=Math.max(.011,Math.abs(q.a)*.012);state=ok;if(ok)score+=15;else miss.push(`${q.q.replace(/<[^>]+>/g,"")} → <b>${q.a}</b>. ${q.how}`);award(q.m,ok,15);draw()};
+ window.cN=()=>{i++;state=null;if(i<qs.length)draw();else endScreen("crunch",score,`Number Crunch · ${qs.length-miss.length}/${qs.length} correct`,miss)};
+ draw()}
+home();
+</script>
+
+</body></html>
